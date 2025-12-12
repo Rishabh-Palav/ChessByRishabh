@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Chess</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Grandmaster Chess</h1>
+            <div id="status-display">White's Turn</div>
+        </header>
+
+        <main>
+            <div id="chess-board" class="board"></div>
+
+            <div class="controls">
+                <div class="mode-select">
+                    <button id="mode-pvp" class="btn-mode active">2 Player</button>
+                    <button id="mode-pve" class="btn-mode">vs Bot</button>
+                </div>
+                <div class="captured-pieces" id="captured-white"></div>
+                <div class="captured-pieces" id="captured-black"></div>
+                <button id="reset-btn" class="btn-primary">New Game</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --board-light: #e2e8f0;
+    --board-dark: #475569;
+    --highlight-color: rgba(56, 189, 248, 0.5);
+    /* Sky blue highlight */
+    --valid-move-color: rgba(34, 197, 94, 0.5);
+    /* Green for valid moves */
+    --text-primary: #f8fafc;
+    --accent-color: #38bdf8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* Prevent scrolling on small drags */
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    /* Optional: subtle container background */
+}
+
+header {
+    text-align: center;
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#status-display {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 80vmin;
+    /* Responsive based on viewport min dimension */
+    height: 80vmin;
+    max-width: 600px;
+    max-height: 600px;
+    border: 8px solid var(--glass-border);
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    background: var(--board-light);
+    user-select: none;
+    /* Important for dragging */
+}
+
+.square {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    /* Large chess pieces */
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.square.light {
+    background-color: var(--board-light);
+    color: black;
+    /* Default piece color for light squares if text */
+}
+
+.square.dark {
+    background-color: var(--board-dark);
+    color: white;
+}
+
+/* Piece styling */
+.piece {
+    cursor: grab;
+    z-index: 10;
+    transition: transform 0.1s ease;
+    /* Using drop shadow to make white pieces pop on light squares */
+    filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.piece.white {
+    color: #fff;
+    text-shadow: 0 0 2px #000;
+    /* Define edge for white pieces */
+}
+
+.piece.black {
+    color: #000;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.piece.dragging {
+    opacity: 0.8;
+    cursor: grabbing;
+}
+
+/* Highlights */
+.square.selected {
+    background-color: var(--highlight-color) !important;
+}
+
+.square.valid-move::after {
+    content: '';
+    width: 20%;
+    height: 20%;
+    background-color: var(--valid-move-color);
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0.8;
+}
+
+.square.check {
+    background-color: rgba(239, 68, 68, 0.6) !important;
+    /* Redish warning */
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    max-width: 600px;
+}
+
+.btn-primary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.btn-primary:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #0f172a;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+
+.mode-select {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.btn-mode {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    opacity: 0.6;
+}
+
+.btn-mode.active {
+    background: var(--accent-color);
+    color: #0f172a;
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.btn-mode:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .board {
+        width: 90vw;
+        height: 90vw;
+    }
+
+    .square {
+        font-size: 2.5rem;
+    }
+}
